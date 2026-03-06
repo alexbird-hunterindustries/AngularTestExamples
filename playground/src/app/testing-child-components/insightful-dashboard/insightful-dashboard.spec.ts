@@ -1,11 +1,30 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InsightfulDashboard } from './insightful-dashboard';
+import { AnalyticsSource } from './analytics-source';
+import { FunnyWidget } from '../funny-widget/funny-widget';
 
 describe('InsightfulDashboard', () => {
+  let fakeAnalyticsSource: AnalyticsSource & { setExplosivenessForTest: (value: number) => void };
+
   beforeEach(async () => {
+    let currentExplosiveness = 0;
+    fakeAnalyticsSource = {
+      setExplosivenessForTest(explosiveness: number) {
+        currentExplosiveness = explosiveness;
+      },
+      getCurrentExplosiveness(): number {
+        return currentExplosiveness;
+      }
+    }
     await TestBed.configureTestingModule({
-      imports: [InsightfulDashboard],
+      imports: [
+        InsightfulDashboard,
+        FunnyWidget
+      ],
+      providers: [
+        { provide: AnalyticsSource, useValue: fakeAnalyticsSource }
+      ]
     }).compileComponents();
   });
 
@@ -24,4 +43,13 @@ describe('InsightfulDashboard', () => {
     const { component } = await initializeFixture();
     expect(component).toBeTruthy();
   });
+
+  it('has a widget with the correct explosiveness', async () => {
+    fakeAnalyticsSource.setExplosivenessForTest(99);
+
+    const { element } = await initializeFixture();
+
+    const explosiveness = element.querySelector('app-funny-widget')
+    expect(explosiveness?.textContent).toEqual('🎉'.repeat(99))
+  })
 });
