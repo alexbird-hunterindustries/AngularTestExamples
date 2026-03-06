@@ -65,6 +65,9 @@ describe('InsightfulDashboard', () => {
     const { element } = await initializeFixture();
 
     const explosiveness = element.querySelector('app-funny-widget');
+    expect(explosiveness?.outerHTML).toEqual(
+      '<app-funny-widget>The explosiveness is 99</app-funny-widget>',
+    );
     expect(explosiveness?.textContent).toEqual('The explosiveness is 99');
   });
 });
