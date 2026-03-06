@@ -20,28 +20,24 @@ describe('InsightfulDashboard', () => {
       },
       getCurrentExplosiveness(): number {
         return currentExplosiveness;
-      }
-    }
+      },
+    };
     await TestBed.configureTestingModule({
-      imports: [
-        InsightfulDashboard,
-        FunnyWidget
-      ],
-      providers: [
-        { provide: AnalyticsSource, useValue: fakeAnalyticsSource }
-      ]
+      imports: [InsightfulDashboard, FunnyWidget],
+      providers: [{ provide: AnalyticsSource, useValue: fakeAnalyticsSource }],
     }).compileComponents();
   });
 
   async function initializeFixture(inputs: any = {}) {
-    const fixture: ComponentFixture<InsightfulDashboard> = TestBed.createComponent(InsightfulDashboard);
+    const fixture: ComponentFixture<InsightfulDashboard> =
+      TestBed.createComponent(InsightfulDashboard);
     Object.entries(inputs).forEach(([key, value]) => {
       fixture.componentRef.setInput(key, value);
-    })
+    });
     const component: InsightfulDashboard = fixture.componentInstance;
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    return { fixture, component, element }
+    return { fixture, component, element };
   }
 
   it('should create', async () => {
@@ -54,7 +50,14 @@ describe('InsightfulDashboard', () => {
 
     const { element } = await initializeFixture();
 
-    const explosiveness = element.querySelector('app-funny-widget')
-    expect(explosiveness?.textContent).toEqual('🎉'.repeat(99))
-  })
+    const explosiveness = element.querySelector('app-funny-widget');
+    expect(explosiveness?.textContent).toEqual('🎉'.repeat(99));
+  });
 });
+
+/**
+ * Discussion
+ *
+ * - Indirectly test the inputs by checking the behaviour of the child
+ * - uses the DOM to assert -- looks at what is rendered
+ */

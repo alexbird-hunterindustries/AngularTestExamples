@@ -68,3 +68,11 @@ describe('InsightfulDashboard', () => {
     expect(explosiveness?.textContent).toEqual('The explosiveness is 99');
   });
 });
+
+/**
+ * Discussion
+ *
+ * - Directly test the inputs that are passed to the child
+ * - uses the DOM to assert -- looks at what is rendered
+ * - the specific fake child is responsible for rendering the inputs in the dom where we can read it
+ */

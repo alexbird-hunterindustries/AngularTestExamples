@@ -75,3 +75,11 @@ describe('InsightfulDashboard', () => {
     expect(explosiveness.dataset['explosiveness']).toEqual('99');
   });
 });
+
+/**
+ * Discussion
+ *
+ * - A variant of the previous example where we use the DOM dataset feature to access properties
+ *   - everything comes through as strings
+ *   - both this and the previous one get awkward if the input data doesn't serialize nicely
+ */
