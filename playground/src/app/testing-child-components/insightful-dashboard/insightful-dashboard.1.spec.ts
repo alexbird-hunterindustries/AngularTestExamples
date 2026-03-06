@@ -4,6 +4,11 @@ import { InsightfulDashboard } from './insightful-dashboard';
 import { AnalyticsSource } from './analytics-source';
 import { FunnyWidget } from '../funny-widget/funny-widget';
 
+/*
+ * Test style: Chicago (real child component)
+ * Assert style: DOM (read rendered html)
+ */
+
 describe('InsightfulDashboard', () => {
   let fakeAnalyticsSource: AnalyticsSource & { setExplosivenessForTest: (value: number) => void };
 
